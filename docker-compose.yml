@@ -1,0 +1,25 @@
+services:
+  control-tower:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: home-server-control-tower
+    ports:
+      - "0.0.0.0:3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-change-me}
+      AUTH_SECRET: ${AUTH_SECRET:-replace-with-a-long-random-string}
+      SERVER_NAME: ${SERVER_NAME:-Home Server}
+      MOCK_DOCKER: ${MOCK_DOCKER:-0}
+      REFRESH_INTERVAL_SECONDS: ${REFRESH_INTERVAL_SECONDS:-5}
+      ALERT_CPU_THRESHOLD: ${ALERT_CPU_THRESHOLD:-85}
+      ALERT_DISK_THRESHOLD: ${ALERT_DISK_THRESHOLD:-90}
+      DATA_DIR: /app/data
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data:/app/data
+    restart: unless-stopped
